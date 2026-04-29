@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maximo Barriga Vega | Portafolio Profesional</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#020617', // Slate 950
+                            card: '#0f172a', // Slate 900
+                            text: '#f1f5f9', // Slate 100
+                            subtle: '#94a3b8', // Slate 400
+                            neon: '#00e5ff', // Cyan Neón Principal
+                            neonDark: '#00b8d4' // Cyan Neón Secundario
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-glow': '0 0 15px rgba(0, 229, 255, 0.5)',
+                        'neon-glow-strong': '0 0 25px rgba(0, 229, 255, 0.7)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos CSS personalizados para efectos neón y suaves */
+        [v-cloak] { display: none; }
+        
+        body {
+            @apply bg-brand-bg text-brand-text font-sans scroll-smooth;
+        }
+
+        /* Efecto de borde neón en hover para tarjetas */
+        .neon-card {
+            @apply transition-all duration-300 border border-transparent;
+        }
+        .neon-card:hover {
+            @apply border-brand-neon shadow-neon-glow-strong;
+        }
+
+        /* Efecto de texto neón */
+        .neon-text {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.8), 0 0 20px rgba(0, 229, 255, 0.5);
+        }
+
+        /* Botón neón sólido */
+        .btn-neon-solid {
+            @apply px-6 py-3 rounded-full font-semibold transition-all duration-300;
+            @apply bg-brand-neon text-brand-bg hover:shadow-neon-glow-strong;
+        }
+
+        /* Botón neón outline */
+        .btn-neon-outline {
+            @apply px-6 py-3 rounded-full font-semibold transition-all duration-300;
+            @apply border border-brand-neon text-brand-neon hover:bg-brand-neon hover:text-brand-bg hover:shadow-neon-glow-strong;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="app" v-cloak>
+        
+        <header class="fixed top-0 left-0 w-full bg-brand-bg/80 backdrop-blur-md z-50 border-b border-brand-card/50">
+            <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+                <a href="#hero" class="text-2xl font-bold neon-text">{{ personalData.name_alias }}</a>
+                <div class="space-x-4 md:space-x-8 text-sm md:text-base">
+                    <a href="#about" class="text-brand-subtle hover:text-brand-neon transition-colors">Sobre Mí</a>
+                    <a href="#skills" class="text-brand-subtle hover:text-brand-neon transition-colors">Skills</a>
+                    <a href="#projects" class="text-brand-subtle hover:text-brand-neon transition-colors">Proyectos</a>
+                    <a href="#contact" class="text-brand-subtle hover:text-brand-neon transition-colors">Contacto</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="pt-24 pb-12">
+            
+            <section id="hero" class="container mx-auto px-6 py-16 md:py-24 text-center" data-aos="fade-up">
+                <div class="relative inline-block mb-10">
+                    <img 
+                        :src="personalData.pfp_url" 
+                        alt="Maximo Barriga Vega" 
+                        class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-2 border-brand-neon shadow-neon-glow mx-auto"
+                    >
+                    <div class="absolute -bottom-2 -right-2 bg-brand-bg p-2 rounded-full border border-brand-card shadow-neon-glow-strong">
+                        <i data-lucide="verified" class="w-7 h-7 text-brand-neon"></i>
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4">{{ personalData.name }}</h1>
+                <h2 class="text-2xl md:text-3xl font-medium text-brand-neonDark mb-8 leading-relaxed neon-text">
+                    {{ personalData.generated_title }}
+                </h2>
+                <p class="text-lg md:text-xl text-brand-subtle max-w-3xl mx-auto mb-12">
+                    Me enfoco en el desarrollo técnico de software, respaldado por una sólida base académica y habilidades en control de versiones. Busco activamente mi primera oportunidad profesional en el ámbito tecnológico.
+                </p>
+                
+                <div class="flex flex-wrap items-center justify-center gap-6">
+                    <a :href="personalData.github_url" target="_blank" class="btn-neon-solid flex items-center gap-2">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                        Mis Repositorios
+                    </a>
+                    <a :href="personalData.whatsapp_url" target="_blank" class="btn-neon-outline flex items-center gap-2">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                        Contáctame por WhatsApp
+                    </a>
+                </div>
+            </section>
+
+            <section id="about" class="container mx-auto px-6 py-16 md:py-24" data-aos="fade-up">
+                <div class="grid md:grid-cols-[1fr,2fr] gap-12 items-center bg-brand-card p-10 rounded-2xl border border-brand-card shadow-lg hover:border-brand-neon/30 transition-colors">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Sobre Mí</h3>
+                        <div class="w-16 h-1 rounded-full bg-brand-neon mb-6"></div>
+                        <p class="text-brand-subtle leading-relaxed mb-4">
+                            Soy un graduado de secundaria con un promedio excelente, un logro que refleja mi <span class="text-brand-text font-medium">disciplina</span>, responsabilidad y fuerte capacidad de <span class="text-brand-text font-medium">aprendizaje independiente</span>.
+                        </p>
+                        <p class="text-brand-subtle leading-relaxed">
+                            He canalizado esa misma dedicación hacia el desarrollo de software, especializándome en Git y GitHub para el control de versiones técnico.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <h4 class="text-xl font-semibold">Fortalezas Complementarias</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="bg-brand-bg p-5 rounded-lg border border-brand-card/50 flex items-start gap-4">
+                                <i data-lucide="car" class="w-10 h-10 text-brand-neon flex-shrink-0 mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-brand-text">Movilidad</h5>
+                                    <p class="text-sm text-brand-subtle">Licencia de Conducir Clase B (Disponibilidad inmediata).</p>
+                                </div>
+                            </div>
+                            <div class="bg-brand-bg p-5 rounded-lg border border-brand-card/50 flex items-start gap-4">
+                                <i data-lucide="languages" class="w-10 h-10 text-brand-neon flex-shrink-0 mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-brand-text">Idiomas</h5>
+                                    <p class="text-sm text-brand-subtle">Inglés Básico focado en Lectura Técnica (A2).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="container mx-auto px-6 py-16 md:py-24" data-aos="fade-up">
+                <h3 class="text-3xl font-bold mb-4 text-center">Habilidades Técnicas y Profesionales</h3>
+                <div class="w-16 h-1 rounded-full bg-brand-neon mb-12 mx-auto"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div v-for="skill in skillsData" :key="skill.name" class="bg-brand-card p-8 rounded-xl flex flex-col items-center text-center neon-card shadow-lg">
+                        <div class="bg-brand-bg p-4 rounded-full border border-brand-card mb-6 shadow-neon-glow">
+                            <i :data-lucide="skill.icon" class="w-12 h-12 text-brand-neon"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-brand-text">{{ skill.name }}</h4>
+                        <p class="text-brand-subtle text-sm leading-relaxed">{{ skill.desc }}</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="container mx-auto px-6 py-16 md:py-24" data-aos="fade-up">
+                <h3 class="text-3xl font-bold mb-4 text-center">Proyectos (Demo/Placeholder)</h3>
+                <div class="w-16 h-1 rounded-full bg-brand-neon mb-12 mx-auto"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div v-for="project in projectsData" :key="project.title" class="bg-brand-card p-8 rounded-xl flex flex-col neon-card shadow-lg group">
+                        <div class="h-10 w-10 flex items-center justify-center rounded-lg bg-brand-bg border border-brand-card mb-6 group-hover:border-brand-neon transition-colors">
+                            <i data-lucide="git-fork" class="w-6 h-6 text-brand-subtle group-hover:text-brand-neon transition-colors"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-brand-text">{{ project.title }}</h4>
+                        <p class="text-brand-subtle text-sm leading-relaxed mb-8 flex-grow">{{ project.desc }}</p>
+                        
+                        <div class="flex items-center gap-3 mt-auto">
+                            <a :href="project.github_url" target="_blank" class="btn-neon-solid px-5 py-2 text-sm flex items-center gap-1.5">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                Ver Repo
+                            </a>
+                            <span v-for="tag in project.tech_tags" :key="tag" class="text-xs text-brand-neonDark font-mono bg-brand-neonDark/10 px-2 py-1 rounded">
+                                {{ tag }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="container mx-auto px-6 py-16 md:py-24" data-aos="fade-up">
+                <h3 class="text-3xl font-bold mb-4 text-center">Trabajemos Juntos</h3>
+                <div class="w-16 h-1 rounded-full bg-brand-neon mb-12 mx-auto"></div>
+                
+                <div class="bg-brand-card p-10 rounded-2xl border border-brand-card shadow-lg hover:border-brand-neon/30 transition-colors text-center">
+                    <p class="text-lg md:text-xl text-brand-subtle max-w-2xl mx-auto mb-12">
+                        Si buscas un perfil técnico con gran capacidad de aprendizaje y dedicación, estoy listo para unirme a tu equipo. ¡Contáctame y hablemos de cómo puedo aportar valor!
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 text-center">
+                        <a :href="personalData.whatsapp_url" target="_blank" class="flex flex-col items-center gap-3 neon-text group">
+                            <div class="bg-brand-bg p-5 rounded-full border border-brand-neon shadow-neon-glow-strong group-hover:shadow-neon-glow-strong transition-all duration-300">
+                                <i data-lucide="phone" class="w-10 h-10 text-brand-neon"></i>
+                            </div>
+                            <span class="text-brand-neon font-medium">WhatsApp</span>
+                        </a>
+                        
+                        <a :href="personalData.github_url" target="_blank" class="flex flex-col items-center gap-3 text-brand-text group">
+                            <div class="bg-brand-bg p-5 rounded-full border border-brand-card group-hover:border-brand-subtle group-hover:shadow-neon-glow transition-all duration-300">
+                                <i data-lucide="github" class="w-10 h-10 text-brand-subtle"></i>
+                            </div>
+                            <span class="text-brand-subtle font-medium group-hover:text-brand-text">GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="container mx-auto px-6 py-8 text-center text-brand-subtle border-t border-brand-card/50 text-sm">
+            &copy; 2024 {{ personalData.name }}. Desarrollado técnica y disciplinadamente.
+        </footer>
+        
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        const { createApp, ref, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                
+                // === EDITAR DATOS PERSONALES AQUÍ ===
+                const personalData = ref({
+                    name: 'Maximo Barriga Vega',
+                    name_alias: 'M. Vega', // Nombre corto para el header
+                    // Título profesional generado basado en tu perfil académico y técnico
+                    generated_title: 'Desarrollador Junior Versátil | Enfoque en Tecnología y Git',
+                    whatsapp_url: 'https://wa.me/56983494078', // Enlace directo a WhatsApp
+                    github_url: 'https://github.com/maximobv', // Tu enlace de GitHub
+                    pfp_url: 'https://avatars.githubusercontent.com/u/266839738?s=400&u=90e2535ad519acc4d8f464b0e0084d3014fa2e82&v=4', // Tu foto de GitHub
+                });
+                
+                // === DATOS DE HABILIDADES (Skills) ===
+                const skillsData = ref([
+                    {
+                        icon: 'code-xml', // Icono de Lucide
+                        name: 'Control de Versiones Técnico (Git)',
+                        desc: 'Manejo experto de flujos de trabajo en Git: branches, commits, merges y pull requests.'
+                    },
+                    {
+                        icon: 'github',
+                        name: 'Colaboración en GitHub',
+                        desc: 'Gestión de repositorios técnicos, documentación y colaboración activa.'
+                    },
+                    {
+                        icon: 'brain-circuit',
+                        name: 'Aprendizaje Disciplinado',
+                        desc: 'Capacidad de aprendizaje rápido e independiente impulsada por un excelente promedio académico.'
+                    },
+                ]);
+                
+                // === DATOS DE PROYECTOS (Placeholders Generados) ===
+                const projectsData = ref([
+                    {
+                        title: 'E-commerce UI Concept',
+                        desc: 'Un prototipo de interfaz de usuario para una tienda en línea moderna, enfocado en diseño responsivo y UX limpia usando Tailwind CSS.',
+                        tech_tags: ['Git', 'HTML', 'Tailwind'],
+                        github_url: 'https://github.com/maximobv?tab=repositories', // Placeholder Link
+                    },
+                    {
+                        title: 'Aplicación del Clima',
+                        desc: 'Pequeña Single Page Application (SPA) que consume una API pública para mostrar el clima actual por ciudad.',
+                        tech_tags: ['Git', 'Vue 3', 'API'],
+                        github_url: 'https://github.com/maximobv?tab=repositories', // Placeholder Link
+                    },
+                    {
+                        title: 'Tutorial de Flujo de Git',
+                        desc: 'Un repositorio dedicado a documentar las mejores prácticas de flujo de trabajo técnico en Git para equipos pequeños.',
+                        tech_tags: ['Git', 'Markdown'],
+                        github_url: 'https://github.com/maximobv?tab=repositories', // Placeholder Link
+                    },
+                ]);
+
+                // === HOOKS ===
+                onMounted(() => {
+                    // Inicializar animaciones de AOS.js
+                    AOS.init({
+                        duration: 1000, // Duración global de las animaciones (ms)
+                        once: true, // Si la animación debe ocurrir solo una vez al hacer scroll
+                    });
+                    
+                    // Inicializar iconos de Lucide
+                    lucide.createIcons();
+                });
+
+                return {
+                    personalData,
+                    skillsData,
+                    projectsData
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
